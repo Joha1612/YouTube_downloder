@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff4d4d;
+            --secondary: #ff8a5c;
+            --dark: #ffffff;
+            --light: #333333;
+            --accent: #00b4d8;
+            --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+            --card-bg: rgba(255, 255, 255, 0.9);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: var(--light);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+            position: relative;
+            z-index: 1;
+            background-color: var(--dark);
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            margin-top: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            animation: pulse 2s infinite;
+        }
+
+        .logo h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Enhanced Input Animation */
+        .search-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .search-box {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .search-input-container {
+            position: relative;
+            width: 100%;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border-radius: 50px;
+            border: none;
+            background: rgba(0, 0, 0, 0.05);
+            color: var(--light);
+            font-size: 1rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            position: relative;
+            z-index: 2;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 5px 20px rgba(255, 77, 77, 0.2);
+        }
+
+        .search-input:focus + .input-highlight {
+            animation: inputHighlighter 0.6s ease;
+            opacity: 1;
+        }
+
+        .input-highlight {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 50px;
+            background: linear-gradient(to right, 
+                rgba(255, 77, 77, 0.1), 
+                rgba(255, 138, 92, 0.1));
+            z-index: 1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .search-btn {
+            position: absolute;
+            right: 5px;
+            top: 5px;
+            height: calc(100% - 10px);
+            width: 100px;
+            border-radius: 50px;
+            border: none;
+            background: var(--gradient);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            box-shadow: 0 3px 10px rgba(255, 77, 77, 0.3);
+            z-index: 3;
+            font-size: 0.9rem;
+        }
+
+        .search-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 77, 77, 0.4);
+        }
+
+        .search-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Floating placeholder animation */
+        .search-box.floating-placeholder .search-input {
+            padding-top: 1.5rem;
+            padding-bottom: 0.5rem;
+        }
+
+        .search-box.floating-placeholder .placeholder-label {
+            top: 0.6rem;
+            left: 1.5rem;
+            font-size: 0.7rem;
+            opacity: 0.8;
+        }
+
+        .placeholder-label {
+            position: absolute;
+            top: 1rem;
+            left: 1.5rem;
+            color: rgba(0, 0, 0, 0.6);
+            transition: all 0.3s ease;
+            pointer-events: none;
+            z-index: 4;
+            font-size: 0.9rem;
+        }
+
+        /* Loading animation */
+        .loading {
+            display: none;
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .spinner {
+            width: 70px;
+            height: 70px;
+            border: 8px solid rgba(0, 0, 0, 0.1);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        /* Video Container Styles */
+        .video-container {
+            display: none;
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 1rem;
+            margin-top: 2rem;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            animation: fadeInUp 0.5s ease-out;
+        }
+
+        .video-header {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .video-header {
+                flex-direction: row;
+            }
+        }
+
+        .video-thumbnail {
+            flex: 0 0 100%;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        @media (min-width: 768px) {
+            .video-thumbnail {
+                flex: 0 0 40%;
+            }
+        }
+
+        .video-thumbnail img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .video-thumbnail:hover img {
+            transform: scale(1.03);
+        }
+
+        .video-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .video-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            line-height: 1.3;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .video-title.expanded {
+            -webkit-line-clamp: unset;
+            overflow: visible;
+            white-space: normal;
+        }
+
+        .video-title::after {
+            content: '...';
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            background: white;
+            padding-left: 5px;
+            display: none;
+        }
+
+        .video-title.truncated::after {
+            display: inline-block;
+        }
+
+        @media (min-width: 768px) {
+            .video-title {
+                font-size: 1.8rem;
+            }
+        }
+
+        .video-stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            color: rgba(0, 0, 0, 0.7);
+        }
+
+        .video-stats span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .channel-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .channel-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .channel-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .channel-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .channel-name {
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .verified-badge {
+            color: var(--accent);
+            font-size: 1rem;
+        }
+
+        .channel-subs {
+            font-size: 0.9rem;
+            color: rgba(0, 0, 0, 0.6);
+        }
+
+        .video-description {
+            color: rgba(0, 0, 0, 0.8);
+            line-height: 1.6;
+            margin-top: 1rem;
+            max-height: 150px;
+            overflow-y: auto;
+            padding-right: 1rem;
+            font-size: 0.95rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 5;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .video-description.expanded {
+            -webkit-line-clamp: unset;
+            max-height: none;
+            overflow-y: visible;
+            padding-bottom: 1rem;
+        }
+
+        .show-more-btn {
+            background: none;
+            border: none;
+            color: var(--accent);
+            font-size: 0.9rem;
+            cursor: pointer;
+            margin-top: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .video-description::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .video-description::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 5px;
+        }
+
+        /* Download Options */
+        .download-options {
+            margin-top: 3rem;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 50%;
+            height: 3px;
+            background: var(--gradient);
+            border-radius: 3px;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 600px) {
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .option-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .option-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border-color: var(--primary);
+        }
+
+        .option-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255, 77, 77, 0.05), rgba(0, 180, 216, 0.05));
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .option-card:hover::before {
+            opacity: 1;
+        }
+
+        .option-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .option-quality {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--accent);
+        }
+
+        .option-size {
+            background: rgba(0, 180, 216, 0.1);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: var(--light);
+        }
+
+        .option-details {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            color: rgba(0, 0, 0, 0.7);
+            font-size: 0.9rem;
+        }
+
+        .option-format {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            background: rgba(255, 77, 77, 0.1);
+            border-radius: 20px;
+            margin-bottom: 1rem;
+            color: var(--light);
+        }
+
+        /* New Fancy Download Button */
+        .fancy {
+            background-color: transparent;
+            border: 2px solid var(--primary);
+            border-radius: 0;
+            box-sizing: border-box;
+            color: var(--primary);
+            cursor: pointer;
+            display: inline-block;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            margin: 0;
+            outline: none;
+            overflow: visible;
+            padding: 1.25em 2em;
+            position: relative;
+            text-align: center;
+            text-decoration: none;
+            text-transform: none;
+            transition: all 0.3s ease-in-out;
+            user-select: none;
+            font-size: 13px;
+            width: 100%;
+        }
+
+        .fancy.loading {
+            pointer-events: none;
+        }
+
+        .fancy.loading .text {
+            animation: pulseOpacity 1s infinite;
+        }
+
+        .fancy::before {
+            content: " ";
+            width: 1.5625rem;
+            height: 2px;
+            background: var(--primary);
+            top: 50%;
+            left: 1.5em;
+            position: absolute;
+            transform: translateY(-50%);
+            transform-origin: center;
+            transition: background 0.3s linear, width 0.3s linear;
+        }
+
+        .fancy .text {
+            font-size: 1.125em;
+            line-height: 1.33333em;
+            padding-left: 2em;
+            display: block;
+            text-align: left;
+            transition: all 0.3s ease-in-out;
+            text-transform: uppercase;
+            text-decoration: none;
+            color: var(--light);
+        }
+
+        .fancy .top-key {
+            height: 2px;
+            width: 1.5625rem;
+            top: -2px;
+            left: 0.625rem;
+            position: absolute;
+            background: var(--secondary);
+            transition: width 0.5s ease-out, left 0.3s ease-out;
+        }
+
+        .fancy .bottom-key-1 {
+            height: 2px;
+            width: 1.5625rem;
+            right: 1.875rem;
+            bottom: -2px;
+            position: absolute;
+            background: var(--secondary);
+            transition: width 0.5s ease-out, right 0.3s ease-out;
+        }
+
+        .fancy .bottom-key-2 {
+            height: 2px;
+            width: 0.625rem;
+            right: 0.625rem;
+            bottom: -2px;
+            position: absolute;
+            background: var(--secondary);
+            transition: width 0.5s ease-out, right 0.3s ease-out;
+        }
+
+        .fancy:hover {
+            color: white;
+            background: var(--primary);
+        }
+
+        .fancy:hover::before {
+            width: 0.9375rem;
+            background: white;
+        }
+
+        .fancy:hover .text {
+            color: white;
+            padding-left: 1.5em;
+        }
+
+        .fancy:hover .top-key {
+            left: -2px;
+            width: 0px;
+        }
+
+        .fancy:hover .bottom-key-1,
+        .fancy:hover .bottom-key-2 {
+            right: 0;
+            width: 0;
+        }
+
+        /* Error Message */
+        .error-message {
+            display: none;
+            background: rgba(255, 77, 77, 0.1);
+            border-left: 4px solid var(--primary);
+            padding: 1.5rem;
+            border-radius: 5px;
+            margin: 2rem 0;
+            animation: shake 0.5s ease;
+            color: var(--light);
+        }
+
+        .error-message i {
+            margin-right: 0.5rem;
+            color: var(--primary);
+        }
+
+        /* Animations */
+        @keyframes inputHighlighter {
+            from {
+                transform: scaleX(0);
+                opacity: 0;
+            }
+            to {
+                transform: scaleX(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.1);
+                opacity: 0.8;
+            }
+        }
+
+        @keyframes pulseOpacity {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.6;
+            }
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes shake {
+            0%, 100% {
+                transform: translateX(0);
+            }
+            10%, 30%, 50%, 70%, 90% {
+                transform: translateX(-5px);
+            }
+            20%, 40%, 60%, 80% {
+                transform: translateX(5px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="ri-youtube-line"></i>
+                <h1>YT Downloader Pro</h1>
+            </div>
+        </header>
+
+        <div class="search-container">
+            <div class="search-box" id="searchBox">
+                <div class="search-input-container">
+                    <input type="text" id="videoUrl" class="search-input" placeholder=" ">
+                    <div class="input-highlight"></div>
+                    <label class="placeholder-label">YouTube video link</label>
+                </div>
+                <button class="search-btn" id="searchBtn"><i class="ri-search-line"></i> Search</button>
+            </div>
+        </div>
+
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Fetching video details...</p>
+        </div>
+
+        <div class="error-message" id="errorMessage">
+            <i class="ri-error-warning-line"></i>
+            <span id="errorText">An error occurred while fetching video details. Please try again.</span>
+        </div>
+
+        <div class="video-container" id="videoContainer">
+            <!-- Video details will be displayed here -->
+        </div>
+    </div>
+
+    <script>
+        // API Keys (comma separated)
+        const API_KEYS = "7cfb94588bmshdf289f7ffe32596p1ddf15jsnb1ec3507299a, your-second-key-here, your-third-key-here";
+        let currentApiKeyIndex = 0;
+        const apiKeysArray = API_KEYS.split(',').map(key => key.trim()).filter(key => key);
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.getElementById('videoUrl');
+            const searchBox = document.getElementById('searchBox');
+            const placeholderLabel = document.querySelector('.placeholder-label');
+            
+            // Enhanced input animation
+            searchInput.addEventListener('focus', function() {
+                searchBox.classList.add('floating-placeholder');
+                document.querySelector('.input-highlight').style.opacity = '1';
+            });
+            
+            searchInput.addEventListener('blur', function() {
+                if (searchInput.value === '') {
+                    searchBox.classList.remove('floating-placeholder');
+                }
+                document.querySelector('.input-highlight').style.opacity = '0';
+            });
+            
+            // Initialize placeholder
+            if (searchInput.value !== '') {
+                searchBox.classList.add('floating-placeholder');
+            }
+            
+            // Search button click event
+            document.getElementById('searchBtn').addEventListener('click', fetchVideoDetails);
+            
+            // Enter key event for search input
+            searchInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    fetchVideoDetails();
+                }
+            });
+            
+            // Add typing animation effect
+            searchInput.addEventListener('input', function() {
+                if (this.value.length > 0) {
+                    searchBox.classList.add('floating-placeholder');
+                } else {
+                    searchBox.classList.remove('floating-placeholder');
+                }
+            });
+        });
+
+        function fetchVideoDetails() {
+            const videoUrl = document.getElementById('videoUrl').value.trim();
+            
+            if (!videoUrl) {
+                showError('Please enter a YouTube video URL');
+                animateInputError();
+                return;
+            }
+            
+            // Extract video ID from URL
+            let videoId = '';
+            const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/;
+            const match = videoUrl.match(regExp);
+            
+            if (match && match[2].length === 11) {
+                videoId = match[2];
+            } else {
+                showError('Invalid YouTube URL. Please enter a valid YouTube video URL.');
+                animateInputError();
+                return;
+            }
+            
+            // Show loading spinner
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('errorMessage').style.display = 'none';
+            document.getElementById('videoContainer').style.display = 'none';
+            
+            // Get current API key
+            const currentApiKey = apiKeysArray[currentApiKeyIndex % apiKeysArray.length];
+            
+            // API request
+            const url = `https://youtube-media-downloader.p.rapidapi.com/v2/video/details?videoId=${videoId}&urlAccess=normal&videos=auto&audios=auto`;
+            const options = {
+                method: 'GET',
+                headers: {
+                    'x-rapidapi-key': currentApiKey,
+                    'x-rapidapi-host': 'youtube-media-downloader.p.rapidapi.com'
+                }
+            };
+            
+            fetch(url, options)
+                .then(response => {
+                    if (!response.ok) {
+                        // Rotate to next API key on error
+                        currentApiKeyIndex = (currentApiKeyIndex + 1) % apiKeysArray.length;
+                        throw new Error('Network response was not ok. Trying next API key...');
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    if (data.errorId !== "Success") {
+                        throw new Error(data.message || 'Failed to fetch video details');
+                    }
+                    displayVideoDetails(data);
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    showError(error.message || 'Failed to fetch video details. Please try again.');
+                })
+                .finally(() => {
+                    document.getElementById('loading').style.display = 'none';
+                });
+        }
+
+        function displayVideoDetails(data) {
+            const videoContainer = document.getElementById('videoContainer');
+            
+            // Create video info HTML
+            let videoInfoHTML = `
+                <div class="video-header">
+                    <div class="video-thumbnail">
+                        <img src="${data.thumbnails[data.thumbnails.length - 1].url}" alt="Video thumbnail">
+                    </div>
+                    <div class="video-info">
+                        <h1 class="video-title" id="videoTitle">${data.title || 'No title available'}</h1>
+                        
+                        <div class="video-stats">
+                            <span><i class="ri-eye-line"></i> ${data.viewCount ? formatNumber(data.viewCount) + ' views' : 'N/A'}</span>
+                            <span><i class="ri-thumb-up-line"></i> ${data.likeCount ? formatNumber(data.likeCount) : 'N/A'}</span>
+                            <span><i class="ri-chat-3-line"></i> ${data.commentCountText || 'N/A'}</span>
+                            <span><i class="ri-time-line"></i> ${data.publishedTimeText || 'N/A'}</span>
+                            <span><i class="ri-timer-line"></i> ${formatTime(data.lengthSeconds)}</span>
+                        </div>
+                        
+                        <div class="channel-info">
+                            <div class="channel-avatar">
+                                <img src="${data.channel.avatar[data.channel.avatar.length - 1].url}" alt="Channel avatar">
+                            </div>
+                            <div class="channel-details">
+                                <div class="channel-name">
+                                    ${data.channel.name}
+                                    ${data.channel.isVerified ? '<i class="ri-verified-badge-fill verified-badge"></i>' : ''}
+                                </div>
+                                <div class="channel-subs">${data.channel.subscriberCountText || ''}</div>
+                            </div>
+                        </div>
+                        
+                        <div class="video-description" id="videoDescription">
+                            ${data.description || 'No description available'}
+                        </div>
+                        
+                        ${data.description && data.description.length > 300 ? 
+                            `<button class="show-more-btn" id="showMoreBtn">
+                                <i class="ri-arrow-down-s-line"></i> Show More
+                            </button>` : ''
+                        }
+                    </div>
+                </div>
+                
+                <div class="download-options">
+                    <h2 class="section-title">Download Options</h2>
+                    <div class="options-grid" id="videoOptions"></div>
+                </div>
+            `;
+            
+            videoContainer.innerHTML = videoInfoHTML;
+            
+            // Check if title is truncated and add click event
+            const videoTitle = document.getElementById('videoTitle');
+            checkAndHandleTitleTruncation(videoTitle);
+            
+            // Add video download options
+            const videoOptionsContainer = document.getElementById('videoOptions');
+            if (data.videos && data.videos.items) {
+                // Filter only MP4 formats and remove duplicates
+                const mp4Videos = data.videos.items.filter(video => 
+                    video.extension === 'mp4' || video.mimeType.includes('mp4')
+                );
+                
+                // Remove duplicate quality options
+                const uniqueVideos = removeDuplicateQualities(mp4Videos);
+                
+                // Sort by quality (highest first)
+                uniqueVideos.sort((a, b) => {
+                    const qualityA = parseInt(a.quality.replace('p', '')) || 0;
+                    const qualityB = parseInt(b.quality.replace('p', '')) || 0;
+                    return qualityB - qualityA;
+                });
+                
+                uniqueVideos.forEach(video => {
+                    const optionCard = createDownloadOptionCard(video);
+                    videoOptionsContainer.appendChild(optionCard);
+                });
+            }
+            
+            // Show more/less functionality
+            const showMoreBtn = document.getElementById('showMoreBtn');
+            const videoDescription = document.getElementById('videoDescription');
+            
+            if (showMoreBtn) {
+                showMoreBtn.addEventListener('click', function() {
+                    videoDescription.classList.toggle('expanded');
+                    
+                    if (videoDescription.classList.contains('expanded')) {
+                        this.innerHTML = '<i class="ri-arrow-up-s-line"></i> Show Less';
+                    } else {
+                        this.innerHTML = '<i class="ri-arrow-down-s-line"></i> Show More';
+                    }
+                });
+            }
+            
+            // Show the video container
+            videoContainer.style.display = 'block';
+            
+            // Scroll to video container
+            setTimeout(() => {
+                videoContainer.scrollIntoView({ behavior: 'smooth' });
+            }, 100);
+        }
+
+        function checkAndHandleTitleTruncation(titleElement) {
+            // Check if text is truncated
+            if (titleElement.scrollHeight > titleElement.clientHeight) {
+                titleElement.classList.add('truncated');
+                
+                // Add click event to show full title
+                titleElement.addEventListener('click', function() {
+                    this.classList.toggle('expanded');
+                    this.classList.toggle('truncated');
+                });
+            }
+        }
+
+        function removeDuplicateQualities(videos) {
+            const unique = [];
+            const qualities = new Set();
+            
+            for (const video of videos) {
+                const quality = video.quality || `${video.width}x${video.height}`;
+                if (!qualities.has(quality)) {
+                    qualities.add(quality);
+                    unique.push(video);
+                }
+            }
+            
+            return unique;
+        }
+
+        function createDownloadOptionCard(video) {
+            const card = document.createElement('div');
+            card.className = 'option-card';
+            
+            const header = document.createElement('div');
+            header.className = 'option-header';
+            
+            const quality = document.createElement('div');
+            quality.className = 'option-quality';
+            quality.textContent = video.quality || `${video.width}x${video.height}`;
+            
+            const size = document.createElement('div');
+            size.className = 'option-size';
+            size.textContent = video.sizeText || formatBytes(video.size);
+            
+            header.appendChild(quality);
+            header.appendChild(size);
+            
+            const details = document.createElement('div');
+            details.className = 'option-details';
+            
+            const format = document.createElement('div');
+            format.className = 'option-format';
+            format.textContent = 'MP4';
+            
+            const length = document.createElement('div');
+            length.textContent = formatTime(video.lengthMs / 1000);
+            
+            details.appendChild(format);
+            details.appendChild(length);
+            
+            // Create fancy download button
+            const btnContainer = document.createElement('div');
+            btnContainer.className = 'fancy';
+            
+            btnContainer.innerHTML = `
+                <span class="top-key"></span>
+                <span class="text">Download ${video.quality || ''}</span>
+                <span class="bottom-key-1"></span>
+                <span class="bottom-key-2"></span>
+            `;
+            
+            btnContainer.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Show downloading state
+                const textElement = this.querySelector('.text');
+                const originalText = textElement.textContent;
+                textElement.textContent = 'Downloading...';
+                this.classList.add('loading');
+                
+                // Wait 2 seconds before initiating download
+                setTimeout(() => {
+                    downloadFile(video.url, `video_${video.quality || 'download'}.mp4`);
+                    
+                    // Reset button after download starts
+                    setTimeout(() => {
+                        textElement.textContent = originalText;
+                        this.classList.remove('loading');
+                    }, 2000);
+                }, 2000);
+            });
+            
+            card.appendChild(header);
+            card.appendChild(details);
+            card.appendChild(btnContainer);
+            
+            return card;
+        }
+
+        function downloadFile(url, filename) {
+            // In a real application, you would implement proper download functionality
+            // This simplified version opens the URL in a new tab
+            window.open(url, '_blank');
+            
+            // For a proper implementation, you would need server-side code
+            // due to CORS restrictions on direct downloads
+        }
+
+        function animateInputError() {
+            const input = document.getElementById('videoUrl');
+            input.style.animation = 'shake 0.5s ease';
+            input.style.borderColor = 'var(--primary)';
+            
+            setTimeout(() => {
+                input.style.animation = '';
+            }, 500);
+        }
+
+        function showError(message) {
+            const errorElement = document.getElementById('errorMessage');
+            document.getElementById('errorText').textContent = message;
+            errorElement.style.display = 'block';
+            
+            setTimeout(() => {
+                errorElement.scrollIntoView({ behavior: 'smooth' });
+            }, 100);
+        }
+
+        // Helper functions
+        function formatNumber(num) {
+            return parseInt(num).toLocaleString();
+        }
+
+        function formatBytes(bytes, decimals = 2) {
+            if (bytes === 0) return '0 Bytes';
+            
+            const k = 1024;
+            const dm = decimals < 0 ? 0 : decimals;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB', 'TB'];
+            
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(dm)) + ' ' + sizes[i];
+        }
+
+        function formatTime(seconds) {
+            const minutes = Math.floor(seconds / 60);
+            const remainingSeconds = Math.floor(seconds % 60);
+            return `${minutes}:${remainingSeconds < 10 ? '0' : ''}${remainingSeconds}`;
+        }
+    </script>
+</body>
+</html>
